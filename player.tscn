@@ -17,3 +17,8 @@ texture = ExtResource("1_4flbx")
 hframes = 2
 vframes = 2
 frame = 3
+
+[node name="sandtime" type="Timer" parent="." unique_id=578420339]
+wait_time = 0.5
+
+[connection signal="timeout" from="sandtime" to="." method="_on_sandtime_timeout"]
