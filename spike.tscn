@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bt6hscxp0n2no"]
+
+[ext_resource type="Script" uid="uid://ey4p7virc864" path="res://spike.gd" id="1_7k7bx"]
+[ext_resource type="Texture2D" uid="uid://cslotj3i5s26w" path="res://assets/New Piskel.png" id="1_8ryga"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3oav"]
+size = Vector2(14, 14)
+
+[node name="Area2D" type="Area2D" unique_id=588115817]
+script = ExtResource("1_7k7bx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=230835241]
+shape = SubResource("RectangleShape2D_h3oav")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700761785]
+texture = ExtResource("1_8ryga")
+hframes = 2
+vframes = 2
+frame = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

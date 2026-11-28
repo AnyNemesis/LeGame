@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://co2cu8yf4ea8b"]
+
+[ext_resource type="Texture2D" uid="uid://cslotj3i5s26w" path="res://assets/New Piskel.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bop36yndsk0h7" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h3oav"]
+radius = 7.2111025
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=215107639]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1665444453]
+shape = SubResource("CircleShape2D_h3oav")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1373218964]
+texture = ExtResource("1_4flbx")
+hframes = 2
+vframes = 2
+frame = 3

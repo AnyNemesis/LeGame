@@ -1,0 +1,24 @@
+extends TileMapLayer
+
+var a=true;
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+
+			
+	pass # Replace with function body.
+
+
+func _on_die_please():
+	print("hello")
+	get_tree().reload_current_scene()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if a:
+		for child in get_children():
+			print("lmao")
+			if child.has_signal("die_please"):
+				child.die_please.connect(_on_die_please)
+				print("lol")
+		a=false;
+	pass
