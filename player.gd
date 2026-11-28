@@ -82,9 +82,6 @@ func sandevistan():
 		velocity.x=0
 		velocity.y=0
 		
-	if sanding:
-		velocity.y=0
-		velocity.x=0
 	sanding=false	
 
 	#sanding=true
