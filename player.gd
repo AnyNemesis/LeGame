@@ -1,16 +1,16 @@
 extends CharacterBody2D
 
-
+const dt=0.15;
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-const DASH = 1000
+const DASH = 800
 var readingSand = false
 var sandbuffer = ""
 var sanding = false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	if !readingSand:
+	if !sanding:
 		if not is_on_floor():
 			velocity += get_gravity() * delta
 
@@ -25,13 +25,25 @@ func _physics_process(delta: float) -> void:
 			velocity.x = direction * SPEED
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
-	else:
+
+	if readingSand:
 		velocity.x=0
 		velocity.y=0
+
+		
+		
 			
 #################################################################
 
-	if Input.is_action_pressed("sandy"):
+	if Input.is_action_just_pressed("sandy"):
+		readingSand=true
+		sanding=true
+		$sandtime.start()
+		#print("yey")
+	if Input.is_action_just_released("sandy"):
+		readingSand=false
+		sandevistan()
+	if Input.is_action_pressed("sandy") && readingSand:
 		sandbuffread()
 	else:
 		readingSand = false
@@ -41,15 +53,11 @@ func _physics_process(delta: float) -> void:
 	#if Input.is_action_just_released("sandy"):
 		#sanding=false
 
+
 	move_and_slide()
 
 
 func sandbuffread():
-	if readingSand == false:
-		readingSand = true
-		$sandtime.start()
-	else:
-		pass
 	
 	if Input.is_action_just_pressed("ui_left"):
 		sandbuffer+="3"
@@ -60,10 +68,39 @@ func sandbuffread():
 	if Input.is_action_just_pressed("ui_down"):
 		sandbuffer+="4"	
 		
+func sandevistan():
+	for c in sandbuffer:
+		if c=="1":
+			velocity.x=DASH
+		if c=="2":
+			velocity.y=-DASH
+		if c=="3":
+			velocity.x=-DASH
+		if c=="4":
+			velocity.y=DASH
+		await get_tree().create_timer(dt).timeout
+		velocity.x=0
+		velocity.y=0
+		
+	if sanding:
+		velocity.y=0
+		velocity.x=0
+	sanding=false	
 
-	
-
+	#sanding=true
+	#for c in sandbuffer:
+		#if c=="1":
+			#position.x+=DASH*dt
+		#if c=="2":
+			#position.y+=-DASH*dt
+		#if c=="3":
+			#position.x+=-DASH*dt
+		#if c=="4":
+			#position.y+=DASH*dt
+		#await get_tree().create_timer(0.2).timeout
+	#sanding=false
 
 func _on_sandtime_timeout() -> void:
 	readingSand=false
+	sandevistan()
 	pass # Replace with function body.
