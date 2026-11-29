@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func _on_die_please():
 	print("hello")
-	get_tree().reload_current_scene()
+	get_tree().reload_current_scene.call_deferred()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

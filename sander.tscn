@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://brc4pggujvgsp"]
+
+[ext_resource type="Script" uid="uid://b7ecrpexhjj2y" path="res://sander.gd" id="1_fvrnn"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=968685308]
+process_mode = 3
+script = ExtResource("1_fvrnn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1454230413]
+anchors_preset = -1
+anchor_right = 7.8150005
+anchor_bottom = 8.592
+offset_right = -8738.881
+offset_bottom = -5567.616
+color = Color(0.27450982, 0.27450982, 0.27450982, 0.8352941)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=231340184]
+offset_left = 1.0
+offset_top = 172.0
+offset_right = 1150.0
+offset_bottom = 491.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=720830841]
+layout_mode = 2
+text = "You have a new powerup!
+{~~Sandevistan~~}
+Hold C or O to activate it.
+You then have 1 second to input several directions.
+After 1s, or if you leave the key before that,  you will perform a series of dashes in the directions you input earlier, in that order.
+The power can only be used once in the air, and then recharges whenever you land on the ground.
+"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1161599526]
+layout_mode = 2
+text = "OK"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

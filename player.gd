@@ -7,6 +7,10 @@ const DASH = 800
 var readingSand = false
 var sandbuffer = ""
 var sanding = false
+@export var upgraded = false
+var sandcharged=true
+@export var printsandcharged=false
+@export var printsandbuffer=false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -29,29 +33,36 @@ func _physics_process(delta: float) -> void:
 	if readingSand:
 		velocity.x=0
 		velocity.y=0
-
+	
+	if is_on_floor():
+		sandcharged=true
 		
 		
 			
 #################################################################
 
-	if Input.is_action_just_pressed("sandy"):
-		readingSand=true
-		sanding=true
-		$sandtime.start()
-		#print("yey")
-	if Input.is_action_just_released("sandy"):
-		readingSand=false
-		sandevistan()
-	if Input.is_action_pressed("sandy") && readingSand:
-		sandbuffread()
-	else:
-		readingSand = false
+	if upgraded and sandcharged:
+		if Input.is_action_just_pressed("sandy"):
+			readingSand=true
+			sanding=true
+			$sandtime.start()
+			#print("yey")
+		if Input.is_action_just_released("sandy"):
+			readingSand=false
+			#sandcharged=false
+			sandevistan(sandbuffer)
+		if readingSand:
+			sandbuffread()
+	
+	if !readingSand: #and !sanding:
+		#readingSand = false
 		if sandbuffer!="":
-			print(sandbuffer)
+			if printsandcharged: print(sandbuffer); 
 			sandbuffer=""
 	#if Input.is_action_just_released("sandy"):
 		#sanding=false
+	if printsandcharged:
+		print(sandcharged)
 
 
 	move_and_slide()
@@ -68,7 +79,8 @@ func sandbuffread():
 	if Input.is_action_just_pressed("ui_down"):
 		sandbuffer+="4"	
 		
-func sandevistan():
+func sandevistan(sandbuffer):
+	sandcharged=false
 	for c in sandbuffer:
 		if c=="1":
 			velocity.x=DASH
@@ -98,6 +110,13 @@ func sandevistan():
 	#sanding=false
 
 func _on_sandtime_timeout() -> void:
-	readingSand=false
-	sandevistan()
+	#sandcharged=false
+	if readingSand:
+		readingSand=false
+		sandevistan(sandbuffer)
+	pass # Replace with function body.
+
+
+func _on_sandevistan_upgrade_body_entered(body: Node2D) -> void:
+	upgraded = true
 	pass # Replace with function body.

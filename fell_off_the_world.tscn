@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dphqvplqtu437"]
+
+[ext_resource type="Script" uid="uid://dnlnpadt1s1cg" path="res://death_from_spike.gd" id="1_o2rse"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=968685308]
+process_mode = 3
+script = ExtResource("1_o2rse")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1454230413]
+anchors_preset = -1
+anchor_right = 7.8150005
+anchor_bottom = 8.592
+offset_right = -8738.881
+offset_bottom = -5567.616
+color = Color(0.27450982, 0.27450982, 0.27450982, 0.8352941)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=231340184]
+offset_left = 321.0
+offset_top = 277.0
+offset_right = 859.0
+offset_bottom = 429.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=720830841]
+layout_mode = 2
+text = "you fell off the mountain
+(I didn't have the budget to make ground)"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1161599526]
+layout_mode = 2
+text = "Retry"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
