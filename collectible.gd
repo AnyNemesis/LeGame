@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 
 func died():
 	show()
+	$VBoxContainer/Button.grab_focus()
 	get_tree().paused=true
 	
 

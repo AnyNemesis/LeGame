@@ -18,6 +18,7 @@ func _on_sandevistan_upgrade_body_entered(body: Node2D) -> void:
 
 func died():
 	show()
+	$VBoxContainer/Button.grab_focus()
 	get_tree().paused=true
 	
 

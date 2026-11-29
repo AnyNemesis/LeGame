@@ -15,6 +15,7 @@ func died():
 	if has_node("VBoxContainer/time"):
 		$VBoxContainer/time.text="your time: "+str($"../timekeeper".time).substr(0, 5);
 	show()
+	$VBoxContainer/Button.grab_focus()
 	get_tree().paused=true
 	
 

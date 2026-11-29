@@ -4,6 +4,7 @@ extends CanvasLayer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	show()
+	$VBoxContainer/Button.grab_focus()
 	get_tree().paused=true
 	pass # Replace with function body.
 
